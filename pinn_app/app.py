@@ -15,7 +15,7 @@ import time
 # Config page
 st.set_page_config(
     page_title="PINN — Diffusivité Thermique",
-    page_icon="🔥",
+    page_icon="",
     layout="wide",
 )
 
@@ -375,18 +375,18 @@ def plot_robustness(alpha_true):
 
 
 # INTERFACE PRINCIPALE
-st.markdown('<p class="main-title">🔥 PINN — Identification de la Diffusivité Thermique</p>', unsafe_allow_html=True)
+st.markdown('<p class="main-title"> PINN — Identification de la Diffusivité Thermique</p>', unsafe_allow_html=True)
 st.markdown('<p class="subtitle">Plateforme interactive · Projet Intégré EMI / GMIS 2025–2026 · Larhouil & Zahraoui</p>', unsafe_allow_html=True)
 
 if not TORCH_AVAILABLE:
-    st.error("⚠️ PyTorch n'est pas installé. Lance `pip install torch` puis relance l'app.")
+    st.error(" PyTorch n'est pas installé. Lance `pip install torch` puis relance l'app.")
     st.info("La plateforme reste fonctionnelle pour la visualisation de la solution analytique et des résultats précalculés.")
 
 # ── Sidebar ──────────────────────────────────
 with st.sidebar:
     st.header("⚙️ Configuration")
 
-    st.subheader("📂 Données d'entrée")
+    st.subheader(" Données d'entrée")
     data_source = st.radio("Source", ["Données synthétiques", "Uploader un CSV"])
 
     alpha_true = st.number_input("α* vrai (référence)", value=0.4, min_value=0.01, max_value=5.0, step=0.05)
@@ -396,7 +396,7 @@ with st.sidebar:
         sigma = st.slider("Bruit σ", 0.0, 0.15, 0.02, step=0.005)
         seed = st.number_input("Graine aléatoire", value=42)
         x_data, t_data, T_data = generate_synthetic_data(int(n_obs), sigma, alpha_true, int(seed))
-        st.success(f"✅ {n_obs} capteurs synthétiques générés (σ={sigma})")
+        st.success(f" {n_obs} capteurs synthétiques générés (σ={sigma})")
     else:
         uploaded = st.file_uploader("CSV avec colonnes x, t, T", type=["csv"])
         if uploaded:
@@ -407,20 +407,20 @@ with st.sidebar:
             T_data = df_up["T"].values
             n_obs = len(x_data)
             sigma = 0.02
-            st.success(f"✅ {n_obs} points chargés")
+            st.success(f" {n_obs} points chargés")
         else:
             st.warning("Aucun fichier — utilisation de données synthétiques par défaut")
             n_obs, sigma = 50, 0.02
             x_data, t_data, T_data = generate_synthetic_data(n_obs, sigma, alpha_true)
 
     st.divider()
-    st.subheader("🧠 Architecture PINN")
+    st.subheader(" Architecture PINN")
     alpha_init_log = st.slider("α initial", 0.01, 1.0, 0.10, step=0.01)
     n_layers = st.slider("Couches cachées", 2, 6, 4)
     n_neurons = st.select_slider("Neurones/couche", options=[16, 32, 64, 128], value=32)
 
     st.divider()
-    st.subheader("🔧 Hyperparamètres")
+    st.subheader(" Hyperparamètres")
     n_adam = st.slider("Iterations Adam", 500, 15000, 5000, step=500)
     n_lbfgs = st.slider("Iterations L-BFGS", 100, 2000, 500, step=100)
     n_colloc = st.slider("Points de collocation", 500, 5000, 2000, step=500)
@@ -432,10 +432,10 @@ with st.sidebar:
 
 # ── Onglets ───────────────────────────────────
 tab1, tab2, tab3, tab4 = st.tabs([
-    "🎯 Entraînement & Résultats",
-    "📊 Robustesse",
-    "📐 Solution analytique",
-    "📥 Export"
+    " Entraînement & Résultats",
+    " Robustesse",
+    " Solution analytique",
+    " Export"
 ])
 
 # TAB 1 — Entraînement
@@ -532,7 +532,7 @@ with tab1:
         st.session_state["fig_fields"] = fig_fields
 
     else:
-        st.info("👈 Configure les paramètres dans la barre latérale puis clique sur **▶️ Lancer l'entraînement**.")
+        st.info(" Configure les paramètres dans la barre latérale puis clique sur **▶️ Lancer l'entraînement**.")
 
         # Afficher les données en attente
         st.markdown('<p class="section-header">Données prêtes à l\'entraînement</p>', unsafe_allow_html=True)
@@ -617,7 +617,7 @@ with tab4:
                        round(l2, 6), n_obs, sigma, n_adam, n_lbfgs, n_colloc]
         })
         st.download_button(
-            "📊 Télécharger le rapport de résultats (CSV)",
+            "Télécharger le rapport de résultats (CSV)",
             df_rapport.to_csv(index=False).encode(),
             file_name="resultats_pinn.csv",
             mime="text/csv"
@@ -633,7 +633,7 @@ with tab4:
             "loss_data": results["losses_data"],
         })
         st.download_button(
-            "📈 Télécharger l'historique d'entraînement (CSV)",
+            " Télécharger l'historique d'entraînement (CSV)",
             df_hist.to_csv(index=False).encode(),
             file_name="historique_entrainement.csv",
             mime="text/csv"
